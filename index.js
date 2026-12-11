@@ -4,6 +4,12 @@ import bodyParser from "body-parser";
 import dotenv from "dotenv"
 import routes from "./routes/userRoute.js"
 import cors from "cors"
+import dns from "dns";
+
+if (dns.getServers().includes("127.0.0.1")) {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
+
 const app = express()
 app.use(bodyParser.json());
 dotenv.config()
